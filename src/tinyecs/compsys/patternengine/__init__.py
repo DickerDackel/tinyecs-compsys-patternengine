@@ -8,7 +8,7 @@ from aenum import extend_enum
 from patternengine import BulletSource
 from tinyecs import EntityID
 from tinyecs.compsys import Comp
-from tinyecs.compsys.dynamics import PRSA
+from tinyecs.compsys.dynamics import PRSA, angle_to_radians
 
 
 extend_enum(Comp, 'EMITTER')
@@ -59,7 +59,7 @@ def sys_emitter(eid: EntityID, emitter: Emitter, prsa: PRSA):
         ecs.add_component(eid, Comp.IS_KILLED, True)
         return
 
-    rad = glm.radians(prsa.rotation)
+    rad = angle_to_radians(prsa.rotation)
     for pos, momentum in chunk:
         real_momentum = glm.rotate(momentum, rad)
         real_pos = glm.rotate(pos, rad)
