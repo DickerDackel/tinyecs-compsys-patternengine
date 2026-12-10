@@ -1,6 +1,11 @@
 tinyecs-compsys-patternengine
 =============================
 
+.. warning::
+   This is released under the _"release early, release often"_ model, there is
+   a reason the version numbers are so low.  Things are somewhat solid, but
+   expect breakage.
+
 These are components and systems for tinyecs together with the `patternengine`_.
 
 .. _patternengine: https://github.com/dickerdackel/patternengine/
